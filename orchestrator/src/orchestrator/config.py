@@ -83,6 +83,10 @@ class E2BConfig(BaseModel):
 class TTLConfig(BaseModel):
     default_ttl_seconds: int = 1800
     worker_poll_interval_seconds: float = 2.0
+    # After TTL expiry a sandbox is only suspended and its PVC is kept.
+    # Once it has been suspended for this long, the Claim is deleted and the
+    # Sandbox, Pod and PVC are garbage-collected with it.
+    suspended_retention_seconds: int = Field(default=604800, ge=0)
 
 
 class TelemetryConfig(BaseModel):

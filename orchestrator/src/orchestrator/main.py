@@ -47,6 +47,11 @@ async def _ttl_loop(container: Container) -> None:
             )
             if suspended:
                 logger.info("paused %s expired sandbox(es)", suspended)
+            reaped = await asyncio.to_thread(
+                container.sandbox_service.reap_suspended
+            )
+            if reaped:
+                logger.info("deleted %s sandbox(es) past TTL retention", reaped)
         except asyncio.CancelledError:
             raise
         except Exception:  # noqa: BLE001

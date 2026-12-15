@@ -40,6 +40,9 @@ envd_version = "0.1.0"
 
 [ttl]
 default_ttl_seconds = 1800
+# TTL expiry only suspends the sandbox (Pod removed, PVC kept). After this
+# long suspended, the sandbox and its PVC are deleted.
+suspended_retention_seconds = 604800
 
 [telemetry]
 # Export traces, logs and metrics over OTLP/HTTP (SigNoz or an OTel Collector).

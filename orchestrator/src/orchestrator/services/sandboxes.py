@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import logging
 import time
 
@@ -29,6 +30,18 @@ from orchestrator.utils import is_valid_label_part, short_id, utcnow
 
 
 logger = logging.getLogger(__name__)
+
+
+def _parse_iso_timestamp(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
 
 
 class SandboxResumeLockedError(RuntimeError):
@@ -219,6 +232,41 @@ class SandboxService:
             except Exception:  # noqa: BLE001
                 logger.exception("failed to suspend expired sandbox %s", sandbox.id)
         return suspended
+
+    def reap_suspended(self) -> int:
+        """Delete sandboxes suspended past the retention window.
+
+        TTL expiry is phase one: the Pod goes away and the workspace PVC is
+        kept. Once a sandbox has been suspended for
+        ``ttl.suspended_retention_seconds``, phase two deletes the Claim; the
+        Sandbox, Pod and PVC are garbage-collected with it.
+        """
+        retention_seconds = self.settings.ttl.suspended_retention_seconds
+        now = utcnow()
+        deleted = 0
+        for sandbox in self.crd.list("component=sandbox"):
+            if sandbox.terminating or sandbox.status != SandboxStatus.STOPPED:
+                continue
+            try:
+                cr = self.crd.get_cr(sandbox.id)
+                annotations = (cr.get("metadata") or {}).get("annotations") or {}
+                suspended_at = _parse_iso_timestamp(
+                    annotations.get("litterbox.io/ttl-suspended-at")
+                )
+                if suspended_at is None:
+                    continue
+                if now - suspended_at < timedelta(seconds=retention_seconds):
+                    continue
+                logger.info(
+                    "reaping sandbox %s after %s seconds suspended",
+                    sandbox.id,
+                    retention_seconds,
+                )
+                self.delete_sandbox(sandbox.id, deletion_reason="ttl_retention")
+                deleted += 1
+            except Exception:  # noqa: BLE001
+                logger.exception("failed to reap suspended sandbox %s", sandbox.id)
+        return deleted
 
     def list_sandboxes(self, opts: QueryOptions) -> SandboxListResponse:
         label_selector = self._sandbox_label_selector(opts)
