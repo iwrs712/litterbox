@@ -1,0 +1,54 @@
+flowchart LR
+  subgraph CL["客户端"]
+    UI["控制台 / Dashboard"]
+    API["E2B SDK / REST API"]
+    ENVDC["envd 数据面客户端<br/>终端 / 文件 / 进程"]
+  end
+
+  TR["Traefik 统一入口<br/>orchestrator.runlet.cn<br/>*.sandbox.runlet.cn"]
+
+  subgraph LIT["控制面 · namespace: litterbox"]
+    ORCH["orchestrator-service (FastAPI)<br/>/api/v1 · /e2b · envd 代理<br/>TTL 扫描（asyncio 每 2s）"]
+    WORKER["orchestrator-worker (Celery)<br/>Webhook 事件投递"]
+  end
+
+  subgraph AS["Kubernetes / agent-sandbox · namespace: default"]
+    TPL["SandboxTemplate<br/>kata-fc · kata-directvolume"]
+    POOL["SandboxWarmPool<br/>replicas = 5"]
+    CLAIM["SandboxClaim<br/>沙箱 ID"]
+    CTRL["agent-sandbox controller"]
+    SBX["Sandbox<br/>Pod + PVC"]
+    POD["Sandbox Pod · kata-fc<br/>main 容器 + envd :49983"]
+    VM["Kata VM / Firecracker<br/>vdc 5G rootfs · vdd 1G /workspace<br/>/workspace/.pnpm-store 190M"]
+  end
+
+  subgraph ST["存储"]
+    GOLDEN["golden-v1.img<br/>.pnpm-store / .npm-store / .pnpm-cache"]
+    CSI["kata-directvolume CSI<br/>新建 rawdisk 时灌入 golden"]
+    DEV["containerd devmapper<br/>5G rootfs thin 快照"]
+  end
+
+  ETCD[("etcd<br/>CRD / ConfigMap / Secret")]
+
+  UI --> TR
+  API --> TR
+  ENVDC --> TR
+  TR -->|"API / envd"| ORCH
+
+  ORCH -->|"创建 Claim"| CLAIM
+  TPL -.-> POOL
+  POOL -->|"领养 ≈87ms"| CLAIM
+  CLAIM --> CTRL
+  CTRL -->|"reconcile Pod + PVC"| SBX
+  SBX --> POD
+  POD --> VM
+
+  ORCH -->|"envd 代理直连 Pod IP :49983"| POD
+  ORCH -->|"suspend → 7 天回收"| POD
+
+  GOLDEN -->|"copy（仅新建卷）"| CSI
+  CSI -->|"vdd 1G rawdisk"| VM
+  DEV -->|"vdc 5G rootfs"| VM
+
+  ORCH -.-> ETCD
+  WORKER -.-> ETCD

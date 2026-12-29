@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="820" viewBox="0 0 1700 820">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/></marker></defs>
+<rect fill="#FFFFFF" width="100%" height="100%" x="0" y="0"/>
+<text x="850" y="44" font-size="36" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">Litterbox Sandbox 核心链路</text>
+<text x="850" y="68" font-size="12" font-weight="normal" text-anchor="middle" fill="#444444" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">客户端 → Traefik → orchestrator → SandboxClaim → agent-sandbox → Kata-FC Sandbox</text>
+<rect x="40" y="92" width="1620" height="695" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="70" y="140" width="230" height="56" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="185" y="172" font-size="12" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">控制台 / E2B SDK / REST API</text>
+<rect x="70" y="310" width="230" height="56" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="185" y="334" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">envd 数据面客户端</text>
+<text x="185" y="352" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">终端 / 文件 / 进程</text>
+<rect x="360" y="170" width="240" height="120" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="480" y="196" font-size="13" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">Traefik 统一入口</text>
+<text x="480" y="220" font-size="11" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">orchestrator.runlet.cn</text>
+<text x="480" y="240" font-size="11" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">*.sandbox.runlet.cn</text>
+<text x="480" y="262" font-size="10" font-weight="normal" text-anchor="middle" fill="#555555" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">TLS / 通配证书</text>
+<rect x="670" y="130" width="330" height="200" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<rect x="670" y="130" width="330" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="835.0" y="154.5" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">orchestrator-service（FastAPI）</text>
+<rect x="685" y="182" width="300" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="835.0" y="200.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">/api/v1 · /e2b · envd 代理</text>
+<rect x="685" y="216" width="300" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="835.0" y="234.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">模板 / 沙箱 / 池 / TTL 管理</text>
+<rect x="685" y="250" width="300" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="835.0" y="268.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">envd 代理：Pod IP 直连 :49983</text>
+<rect x="685" y="284" width="300" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="835.0" y="302.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">OpenTelemetry 埋点</text>
+<rect x="670" y="390" width="280" height="122" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<rect x="670" y="390" width="280" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="810.0" y="414.5" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">orchestrator-worker（Celery）</text>
+<rect x="685" y="442" width="250" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="810.0" y="460.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">TTL 扫描（每 2s）</text>
+<rect x="685" y="476" width="250" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="810.0" y="494.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">suspend → 7 天回收 Claim/PVC</text>
+<rect x="1010" y="580" width="260" height="90" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="1140" y="607" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">Kubernetes 状态（etcd）</text>
+<text x="1140" y="627" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">SandboxTemplate / Claim / Sandbox</text>
+<text x="1140" y="646" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#333333" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">ConfigMap / Secret / TTL 注解</text>
+<rect x="1050" y="130" width="210" height="80" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="1155" y="158" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">SandboxClaim</text>
+<text x="1155" y="180" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">沙箱 ID / warmPoolRef</text>
+<rect x="1050" y="240" width="210" height="90" fill="#d5e8d4" stroke="#67ab9f" stroke-width="1"/>
+<text x="1155" y="264" font-size="11" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">SandboxWarmPool 预热沙箱</text>
+<text x="1155" y="284" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">replicas = 1 · PVC 已 Bound</text>
+<text x="1155" y="304" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">envd 已就绪 · 领养 ≈ 87ms</text>
+<rect x="1320" y="110" width="300" height="90" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<rect x="1320" y="110" width="300" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="1470.0" y="134.5" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">agent-sandbox controller（SIG Apps）</text>
+<rect x="1335" y="156" width="270" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="1470.0" y="174.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">reconcile Sandbox · Claim · WarmPool</text>
+<rect x="1310" y="310" width="320" height="300" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<rect x="1310" y="310" width="320" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="1470.0" y="334.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">Sandbox Pod（runtimeClassName: kata-fc）</text>
+<rect x="1325" y="358" width="290" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="1470.0" y="376.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">main 容器：sandbox-agent 镜像</text>
+<rect x="1325" y="392" width="290" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="1470.0" y="410.0" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">envd :49983（终端 / 文件 / 进程）</text>
+<rect x="1325" y="432" width="290" height="162" fill="#d5e8d4" stroke="#67ab9f" stroke-width="1"/>
+<text x="1470" y="451" font-size="11" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">Kata VM（Firecracker microVM）</text>
+<rect x="1337" y="460" width="266" height="24" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="1470.0" y="476.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">vda 256M · guest rootfs</text>
+<rect x="1337" y="490" width="266" height="24" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="1470.0" y="506.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">vdc 5G · rootfs ext4（/）</text>
+<rect x="1337" y="520" width="266" height="24" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="1470.0" y="536.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">vdd 1G · /workspace ext4</text>
+<text x="1470" y="570" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">envd 经只读 tmpfs 注入 · 无 privileged</text>
+<rect x="1310" y="630" width="320" height="120" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<rect x="1310" y="630" width="320" height="40" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<text x="1470" y="654.5" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">存储</text>
+<rect x="1325" y="680" width="290" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="1470.0" y="698.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">rootfs：devmapper 5G thin snapshot</text>
+<rect x="1325" y="712" width="290" height="28" fill="#fff2cc" stroke="#d6b656" stroke-width="1"/>
+<text x="1470.0" y="730.0" font-size="10" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">/workspace：directvolume 1G（virtio-blk）</text>
+<path d="M 300 168 L 360 200" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 300 338 L 360 265" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 600 230 L 670 230" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="582.4" y="208" width="105.2" height="17" fill="#ffffff" opacity="0.95"/>
+<text x="635" y="220" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">API / envd 路由</text>
+<path d="M 1000 180 L 1050 170" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="987.9" y="148" width="74.2" height="17" fill="#ffffff" opacity="0.95"/>
+<text x="1025" y="160" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">创建 Claim</text>
+<path d="M 1155 240 L 1155 210" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1136.5" y="218" width="37.0" height="17" fill="#ffffff" opacity="0.95"/>
+<text x="1155" y="230" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">领养</text>
+<path d="M 1260 170 L 1320 155" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1267.5" y="136" width="45.0" height="17" fill="#ffffff" opacity="0.95"/>
+<text x="1290" y="148" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">watch</text>
+<path d="M 1470 200 L 1470 310" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1395.25" y="248" width="149.5" height="17" fill="#ffffff" opacity="0.95"/>
+<text x="1470" y="260" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">reconcile → Pod + PVC</text>
+<path d="M 1000 290 L 1030 290 L 1030 406 L 1310 406" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1065.35" y="386" width="189.3" height="17" fill="#ffffff" opacity="0.95"/>
+<text x="1160" y="398" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">envd 代理：直连 Pod IP :49983</text>
+<path d="M 950 455 L 1310 455" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1046.15" y="435" width="147.7" height="17" fill="#ffffff" opacity="0.95"/>
+<text x="1120" y="447" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">TTL suspend / 7 天回收</text>
+<path d="M 670 290 L 640 290 L 640 625 L 1010 625" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="810.6" y="605" width="38.8" height="17" fill="#ffffff" opacity="0.95"/>
+<text x="830" y="617" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#000000" font-family="Helvetica, PingFang SC, Microsoft YaHei, Arial, sans-serif">CRUD</text>
+<path d="M 1470 610 L 1470 630" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+</svg>
