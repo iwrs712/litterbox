@@ -18,10 +18,20 @@ celery_app = Celery(
 
 webhook_queue = queue_for_worker("webhook")
 
+ttl_poll_interval = max(float(settings.ttl.worker_poll_interval_seconds), 0.5)
+
 celery_app.conf.update(
     task_default_queue="default",
     task_routes={
         "orchestrator.tasks.deliver_webhook_event": {"queue": webhook_queue},
+        "orchestrator.tasks.ttl_sweep": {"queue": webhook_queue},
+    },
+    beat_schedule={
+        "ttl-sweep": {
+            "task": "orchestrator.tasks.ttl_sweep",
+            "schedule": ttl_poll_interval,
+            "options": {"expires": max(ttl_poll_interval * 2.5, 5)},
+        },
     },
     timezone="UTC",
     enable_utc=True,
