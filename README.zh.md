@@ -112,7 +112,7 @@ API 写入 `SandboxTemplate`、`SandboxWarmPool` 和 `SandboxClaim`；上游 [ag
 
 - **REST** — `/api/v1/templates`、`/api/v1/sandboxes`、`/api/v1/pools`、`/api/v1/webhooks`、`/api/v1/sandboxes/:id/{suspend,resume,lock,unlock,renew}`、`/api/v1/sandboxes/:id/envd/*`
 - **E2B** — `/e2b/sandboxes`、`/e2b/sandboxes/:id/{connect,pause,timeout}`
-- **配置** — `config.toml`，可被 `ORCHESTRATOR__<SECTION>__<KEY>` 环境变量覆盖；见 [docs/configuration.md](docs/configuration.md)
+- **配置** — `config.toml`，可被 `ORCHESTRATOR__<SECTION>__<KEY>` 环境变量覆盖；见 [docs/configuration.md](docs/configuration.md) · [Kata-FC](docs/kata-fc.md)
 - **API 参考** — [docs/api-reference.md](docs/api-reference.md)
 
 ## 文档

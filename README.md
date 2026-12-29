@@ -112,7 +112,7 @@ Not supported: memory snapshots, fork, E2B template build APIs, E2B volumes and 
 
 - **REST** — `/api/v1/templates`, `/api/v1/sandboxes`, `/api/v1/pools`, `/api/v1/webhooks`, `/api/v1/sandboxes/:id/{suspend,resume,lock,unlock,renew}`, `/api/v1/sandboxes/:id/envd/*`
 - **E2B** — `/e2b/sandboxes`, `/e2b/sandboxes/:id/{connect,pause,timeout}`
-- **Config** — `config.toml`, overridden by `ORCHESTRATOR__<SECTION>__<KEY>`; see [docs/configuration.md](docs/configuration.md)
+- **Config** — `config.toml`, overridden by `ORCHESTRATOR__<SECTION>__<KEY>`; see [docs/configuration.md](docs/configuration.md) · [Kata-FC](docs/kata-fc.md)
 - **API reference** — [docs/api-reference.md](docs/api-reference.md)
 
 ## Documentation
