@@ -8,8 +8,10 @@ flowchart LR
   TR["Traefik 统一入口<br/>orchestrator.runlet.cn<br/>*.sandbox.runlet.cn"]
 
   subgraph LIT["控制面 · namespace: litterbox"]
-    ORCH["orchestrator-service (FastAPI)<br/>/api/v1 · /e2b · envd 代理<br/>TTL 扫描（asyncio 每 2s）"]
-    WORKER["orchestrator-worker (Celery)<br/>Webhook 事件投递"]
+    ORCH["orchestrator-service (FastAPI)<br/>/api/v1 · /e2b · envd 代理<br/>无状态 API（可多副本）"]
+    BEAT["orchestrator-beat (Celery Beat)<br/>每 2s 发 ttl-sweep 任务"]
+    WORKER["orchestrator-worker (Celery)<br/>ttl_sweep（Redis 锁）<br/>Webhook 投递"]
+    REDIS[("Redis<br/>Celery broker / result")]
   end
 
   subgraph AS["Kubernetes / agent-sandbox · namespace: default"]
@@ -44,7 +46,10 @@ flowchart LR
   POD --> VM
 
   ORCH -->|"envd 代理直连 Pod IP :49983"| POD
-  ORCH -->|"suspend → 7 天回收"| POD
+
+  BEAT -->|"ttl-sweep 每 2s"| REDIS
+  REDIS -->|"消费任务"| WORKER
+  WORKER -->|"TTL suspend / 7 天回收"| SBX
 
   GOLDEN -->|"copy（仅新建卷）"| CSI
   CSI -->|"vdd 1G rawdisk"| VM
