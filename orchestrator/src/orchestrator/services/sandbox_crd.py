@@ -16,7 +16,7 @@ from orchestrator.domain.models import (
     WorkspaceConfig,
 )
 from orchestrator.infra.kubernetes import KubernetesGateway
-from orchestrator.infra.sandbox_crd import SandboxCRDGateway
+from orchestrator.infra.sandbox_crd import TEMPLATE_ANNOTATION, SandboxCRDGateway
 from orchestrator.utils import is_valid_label_part, parse_env_list, utcnow
 
 SANDBOX_GROUP = "agents.x-k8s.io"
@@ -81,6 +81,9 @@ class SandboxCRDService:
                     "component": "template",
                     "litterbox.io/template-id": template.id,
                 },
+                "annotations": {
+                    TEMPLATE_ANNOTATION: template.model_dump_json(),
+                },
             },
             "spec": {
                 "envVarsInjectionPolicy": "Allowed",
@@ -98,7 +101,19 @@ class SandboxCRDService:
                 raise
             self.templates.create(body)
             return
-        self.templates.patch(template.id, {"spec": body["spec"]})
+        self.templates.patch(
+            template.id,
+            {
+                "metadata": {
+                    "labels": body["metadata"]["labels"],
+                    "annotations": body["metadata"]["annotations"],
+                },
+                "spec": body["spec"],
+            },
+        )
+
+    def delete_template(self, template_id: str) -> None:
+        self.templates.delete(template_id)
 
     def ensure_warmpool(self, template_id: str) -> None:
         try:

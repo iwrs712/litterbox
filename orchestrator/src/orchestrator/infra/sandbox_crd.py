@@ -9,6 +9,11 @@ from kubernetes.client import ApiException
 from orchestrator.config import Settings
 from orchestrator.infra.kubernetes import KubernetesGateway
 
+TEMPLATE_ANNOTATION = "litterbox.io/template-json"
+TEMPLATE_GROUP = "extensions.agents.x-k8s.io"
+TEMPLATE_VERSION = "v1beta1"
+TEMPLATE_PLURAL = "sandboxtemplates"
+
 
 class SandboxCRDGateway:
     """Thin client for the ``litterbox.io/v1alpha1 Sandbox`` custom resource.

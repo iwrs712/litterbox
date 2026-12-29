@@ -38,6 +38,7 @@ def build_container(settings: Settings | None = None) -> Container:
     webhook_service = WebhookService(webhook_repository, settings)
     dispatcher = WebhookDispatcher(webhook_repository, settings)
     sandbox_service = SandboxService(gateway, template_service, dispatcher, settings)
+    template_service.bind_sandbox_service(sandbox_service)
     pool_service = PoolService(pool_repository, sandbox_service, template_service)
     expose_service = ServiceExposeService(gateway, sandbox_service, settings)
     sandbox_service.expose_service = expose_service

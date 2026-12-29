@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import logging
+
 from orchestrator.domain.models import (
     CreateTemplateRequest,
     Template,
@@ -10,10 +12,22 @@ from orchestrator.domain.models import (
 from orchestrator.infra.repositories import TemplateRepository
 from orchestrator.utils import short_id, utcnow
 
+logger = logging.getLogger(__name__)
+
 
 class TemplateService:
     def __init__(self, repository: TemplateRepository) -> None:
         self.repository = repository
+        # Bound after construction to avoid a circular dependency with
+        # SandboxService (which is built with this TemplateService).
+        self._sandbox_service = None
+
+    def bind_sandbox_service(self, sandbox_service) -> None:
+        self._sandbox_service = sandbox_service
+
+    def _sync_sandbox_template(self, template: Template) -> None:
+        if self._sandbox_service is not None:
+            self._sandbox_service.ensure_template(template)
 
     def create_template(self, req: CreateTemplateRequest) -> Template:
         now = utcnow()
@@ -26,7 +40,9 @@ class TemplateService:
             pass
         else:
             raise ValueError(f"template with ID {template.id} already exists")
-        return self.repository.save(template)
+        saved = self.repository.save(template)
+        self._sync_sandbox_template(saved)
+        return saved
 
     def get_template(self, template_id: str) -> Template:
         return self.repository.get(template_id)
@@ -49,8 +65,12 @@ class TemplateService:
         # while omitted fields remain untouched.
         updates = req.model_dump(exclude_unset=True)
         updated = template.model_copy(update={**updates, "updated_at": utcnow()})
-        return self.repository.save(updated)
+        saved = self.repository.save(updated)
+        self._sync_sandbox_template(saved)
+        return saved
 
     def delete_template(self, template_id: str) -> None:
         self.repository.get(template_id)
+        if self._sandbox_service is not None:
+            self._sandbox_service.crd.delete_template(template_id)
         self.repository.delete(template_id)
